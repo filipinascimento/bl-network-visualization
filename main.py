@@ -183,16 +183,16 @@ if(not os.path.exists(outputDirectory)):
 # "color-property": "degree",
 # "size-property":"degree"
 
-colorProperty = "Degree"
-sizeProperty = "Degree"
+colorProperty = "degree"
+sizeProperty = "degree"
 plotLabels = True
 plotNullModels = True
 
 if("color-property" in config):
-	colorProperty = config["color-property"].lower()
+	colorProperty = config["color-property"]
 
 if("size-property" in config):
-	sizeProperty = config["size-property"].lower()
+	sizeProperty = config["size-property"]
 
 if("plot-labels" in config):
 	plotLabels = config["plot-labels"]
@@ -214,7 +214,7 @@ def convertColorToRGBAString(r,g,b,a):
 	return "rgba(%d,%d,%d,%f)"%(round(r*255),round(g*255),round(b*255),a)
 
 from matplotlib import collections  as mc
-def drawGraph(graph,ax):
+def drawGraph(graph, ax, plot_labels):
 	# print(graph.vcount())
 	# print("Layouting...");
 	#positions = np.array(graph.layout_drl());
@@ -260,7 +260,7 @@ def drawGraph(graph,ax):
 		
 	ax.scatter(positionsX,positionsY,marker="o",c=graph.vs["color"],s=graph.vs["vertex_size"],zorder=10);
 	vertexColors = graph.vs["color"];
-	if("name" in graph.vertex_attributes()):
+	if plot_labels and "name" in graph.vertex_attributes():
 		for i,label in enumerate(graph.vs["name"]):
 			textColor = adjust_lightness(vertexColors[i],0.5)
 			text_object = ax.annotate(label, (positionsX[i], positionsY[i]),
@@ -291,18 +291,25 @@ if(len(networks)>0):
 	if("outstrength" not in network.vertex_attributes()):
 		network.vs["outstrength"] = network.strength(mode="OUT", weights = ('weight' if weighted else None))
 		
-	print(sizeProperty)
-	sizeArray = network.vs[sizeProperty]
+	def resolve_vertex_property(name):
+		attributes = network.vertex_attributes()
+		if name in attributes:
+			return name
+		return next((attr for attr in attributes if attr.lower() == name.lower()), None)
+
+	size_attribute = resolve_vertex_property(sizeProperty)
+	if size_attribute is None:
+		exitAppWithError("Unknown node size property: %s" % sizeProperty)
+	sizeArray = network.vs[size_attribute]
 	maxProperty = max(sizeArray)
 
 	network.vs["vertex_size"] = [x/maxProperty*200+4 for x in sizeArray]
 	
 	
-	if("Community" not in network.vertex_attributes() or colorProperty!="community"):
+	if "Community" not in network.vertex_attributes() or colorProperty.lower() != "community":
 		colormap = plt.get_cmap("winter")
-		if(colorProperty not in network.vertex_attributes()):
-			colorProperty="degree"
-		colorPropertyArray = np.array(network.vs[colorProperty])
+		color_attribute = resolve_vertex_property(colorProperty) or "degree"
+		colorPropertyArray = np.array(network.vs[color_attribute])
 		colorPropertyTransformed = np.log(colorPropertyArray+1.0)
 		colorPropertyTransformed -= np.min(colorPropertyTransformed)
 		colorPropertyTransformed /= np.max(colorPropertyTransformed)
@@ -326,9 +333,9 @@ if(len(networks)>0):
 		network.vs["name"] = names
 	else:
 		names = [str(i) for i in range(network.vcount())]
-	
+		network.vs["name"] = names
 
-	drawGraph(network,ax)
+	drawGraph(network, ax, plotLabels)
 	ax.axis('off')
 	ax.set_facecolor("grey")
 
@@ -374,7 +381,9 @@ if(len(networks)>0):
 	corrMatrix = corrMatrix.reindex(columns, axis=0)
 	corrMatrix = corrMatrix.reindex(columns, axis=1)
 
-	np.fill_diagonal(corrMatrix.values, 0)
+	corr_values = corrMatrix.to_numpy(copy=True)
+	np.fill_diagonal(corr_values, 0)
+	corrMatrix = pd.DataFrame(corr_values, index=corrMatrix.index, columns=corrMatrix.columns)
 	
 	plot_corr(corrMatrix,np.array(names)[columns], ax=ax2)
 
