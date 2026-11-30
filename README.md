@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/brainlife/abcd-spec"><img src="https://img.shields.io/badge/ABCD_Spec-v1.1-green.svg" alt="ABCD Spec v1.1"></a>
-  <a href="https://doi.org/10.25663/brainlife.app.306"><img src="https://img.shields.io/badge/Brainlife-brainlife.app.306-blue.svg" alt="Run on brainlife.io"></a>
+  <a href="https://brainlife.io/app/6b0cea503f1eed74866a9262"><img src="https://img.shields.io/badge/Brainlife-0.2.1-blue.svg" alt="Run version 0.2.1 on brainlife.io"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-see_LICENSE-lightgrey.svg" alt="License"></a>
 </p>
 
@@ -24,7 +24,7 @@ Loads the largest connected component of the first network in a JGF file. The PD
 | **Outputs** | `report/pdf` |
 | **Container** | `filsilva/cxnetwork:0.2.0` |
 | **Resources** | 1 CPUs |
-| **Run it** | [doi.org/10.25663/brainlife.app.306](https://doi.org/10.25663/brainlife.app.306) |
+| **Run it** | [Brainlife 0.2.1](https://brainlife.io/app/6b0cea503f1eed74866a9262) |
 
 #### Inputs
 
@@ -55,7 +55,7 @@ Loads the largest connected component of the first network in a JGF file. The PD
 
 ### On brainlife.io
 
-Open the App at [doi.org/10.25663/brainlife.app.306](https://doi.org/10.25663/brainlife.app.306), choose `generic/network` from your project, set the parameters and press **Execute**. The results are saved to your project as `report/pdf`.
+Open the App at [Brainlife 0.2.1](https://brainlife.io/app/6b0cea503f1eed74866a9262), choose `generic/network` from your project, set the parameters and press **Execute**. The results are saved to your project as `report/pdf`.
 
 ### Locally
 
@@ -79,7 +79,7 @@ You need a `singularity` command from Singularity or a compatible Apptainer inst
 
 If you use this App, please cite it, the software it builds on and brainlife.io:
 
-- Network Visualization. brainlife.io App. [doi:10.25663/brainlife.app.306](https://doi.org/10.25663/brainlife.app.306)
+- Network Visualization. Original brainlife.io app. [doi:10.25663/brainlife.app.306](https://doi.org/10.25663/brainlife.app.306)
 - Adai AT, Date SV, Wieland S, Marcotte EM. LGL: creating a map of protein function with an algorithm for visualizing very large biological networks. J Mol Biol 340(1):179-190 (2004). [doi:10.1016/j.jmb.2004.04.047](https://doi.org/10.1016/j.jmb.2004.04.047)
 - Hayashi S, Caron BA, Heinsfeld AS, et al. brainlife.io: a decentralized and open-source cloud platform to support neuroscience research. *Nature Methods* 21:809–813 (2024). [doi:10.1038/s41592-024-02237-2](https://doi.org/10.1038/s41592-024-02237-2)
 - Avesani P, McPherson B, Hayashi S, et al. The open diffusion data derivatives, brain data upcycling via integrated publishing of derivatives and reproducible open cloud services. *Scientific Data* 6:69 (2019). [doi:10.1038/s41597-019-0073-y](https://doi.org/10.1038/s41597-019-0073-y)
